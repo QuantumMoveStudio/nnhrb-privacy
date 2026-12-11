@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NNHRB Authenticator 隐私政策 / Privacy Policy</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f8f5;
+  --card: #ffffff;
+  --text: #10231a;
+  --sub: #4e6659;
+  --line: #dbe8df;
+  --accent: #16a34a;
+  --soft: #e7f5ec;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 90% -10%, rgba(22, 163, 74, .12), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-height: 1.8;
+  font-size: 15px;
+}
+main {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 26px;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, .25);
+}
+h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -.5px;
+}
+.meta {
+  margin: 0;
+  color: var(--sub);
+  font-size: 13px;
+}
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px 32px;
+  box-shadow: 0 12px 32px rgba(16, 35, 26, .05);
+}
+h2 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  letter-spacing: -.2px;
+}
+h2:first-child {
+  margin-top: 0;
+}
+h3 {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+p, li {
+  color: var(--sub);
+}
+p {
+  margin: 8px 0;
+}
+ul {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+li {
+  margin: 5px 0;
+}
+code {
+  background: var(--soft);
+  color: #0d6b32;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--sub);
+  vertical-align: top;
+}
+th {
+  color: var(--text);
+  font-weight: 600;
+  background: #f7fbf8;
+}
+.notice {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--soft);
+  border: 1px solid #cfe9d8;
+  color: #14532d;
+  font-size: 13.5px;
+}
+.lang {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: #7c9185;
+}
+footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 12px;
+  color: #7c9185;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 30px 14px 50px;
+  }
+  article {
+    padding: 22px 18px;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  table, th, td {
+    font-size: 12.5px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">✓</div>
+  <div>
+    <h1>NNHRB Authenticator 隐私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 11 日 · 版本 1.9.1 · Privacy Policy (English below)</p>
+  </div>
+</header>
+
+<article>
+<h2>一、概述</h2>
+<p>NNHRB Authenticator（以下简称“本扩展”）是一款运行在 Microsoft Edge 中的离线 TOTP 动态验证码工具。本政策说明本扩展如何处理你的信息。</p>
+<div class="notice">核心结论：本扩展不收集、不上传、不共享任何数据；没有账号系统、没有云同步、没有统计埋点、没有广告，也不发起任何网络请求。在 Microsoft Edge 加载项商店的“数据使用”披露中，本扩展声明不收集个人数据；账户与密钥仅在本机存储和处理，不向开发者或任何第三方传输。</div>
+
+<h2>二、本扩展处理的数据</h2>
+<table>
+  <tr><th>数据</th><th>用途</th><th>存储位置</th></tr>
+  <tr><td>账户名称、服务名称、TOTP 密钥、算法、位数、周期</td><td>在本机生成动态验证码</td><td>浏览器扩展本地存储（<code>chrome.storage.local</code>），使用 AES-256-GCM 加密</td></tr>
+  <tr><td>解锁密码（仅保存派生结果，不保存明文）</td><td>开启机主验证后，用 PBKDF2-SHA256 派生密钥并包装账户密钥</td><td>本机扩展存储</td></tr>
+  <tr><td>界面语言、配色等设置</td><td>记住你的偏好</td><td>本机扩展存储</td></tr>
+  <tr><td>你主动导出的备份文件</td><td>账户迁移与恢复</td><td>由你选择保存位置的 <code>.nnhrbkey</code> 文件，使用 Argon2id + AES-256-GCM 加密</td></tr>
+</table>
+<p>以上数据均由你主动输入或生成，仅保存在你的设备上。开发者无法访问、读取或恢复这些数据。</p>
+
+<h2>三、我们不做什么</h2>
+<ul>
+  <li>不申请任何网站访问权限（没有 <code>host_permissions</code>）。</li>
+  <li>不读取剪贴板内容：粘贴 otpauth 链接需要你自己按 Ctrl+V。</li>
+  <li>不进行网络请求：扩展的 CSP 设置为 <code>connect-src 'none'</code>，也不包含任何远程脚本。</li>
+  <li>不收集设备标识、浏览记录、位置、使用统计或崩溃日志。</li>
+  <li>不向第三方出售、出租或共享任何数据。</li>
+</ul>
+
+<h2>四、权限说明</h2>
+<table>
+  <tr><th>权限</th><th>用途</th></tr>
+  <tr><td><code>storage</code></td><td>在本机保存加密后的账户数据与界面设置。</td></tr>
+  <tr><td><code>clipboardWrite</code></td><td>在你点击“复制”时写入验证码；页面保持打开时，30 秒后尝试清空剪贴板。</td></tr>
+</table>
+<p>本扩展不申请 <code>clipboardRead</code>、<code>tabs</code>、<code>downloads</code>、摄像头、地理位置等权限。</p>
+
+<h2>五、数据保留与删除</h2>
+<ul>
+  <li>你可以在扩展内随时删除单个账户，或使用“清空全部账户”删除全部数据。</li>
+  <li>卸载扩展会删除扩展本地存储中的账户与设置。</li>
+  <li>你导出的备份文件由你自行保管；删除备份文件后无法从开发者处恢复。</li>
+  <li>忘记解锁密码时，账户数据无法解密，开发者也无法协助恢复。</li>
+</ul>
+
+<h2>六、安全措施</h2>
+<ul>
+  <li>账户数据使用 AES-256-GCM 加密后写入扩展本地存储，主密钥为随机生成的 256 位密钥。</li>
+  <li>开启机主验证后，主密钥由 6–12 位数字密码经 PBKDF2-SHA256（210,000 轮）派生密钥包装；连续 5 次错误锁定 30 秒。</li>
+  <li>备份文件使用 Argon2id（64 MiB / 3 轮）派生密钥，并以 AES-256-GCM 加密。</li>
+  <li>页面隐藏超过 20 秒会自动锁定；关闭标签页会清除内存中的密钥。</li>
+</ul>
+
+<h2>七、第三方组件</h2>
+<p>本扩展在本地打包了以下开源组件，它们不会联网，也不会收集数据：</p>
+<ul>
+  <li>jsQR 1.4.0（Apache-2.0）：识别你主动导入的二维码图片。</li>
+  <li>hash-wasm 4.12.0（MIT）：在本地执行 Argon2id 密钥派生。</li>
+</ul>
+
+<h2>八、儿童</h2>
+<p>本扩展不是面向儿童的产品，也不会主动收集儿童的个人信息。</p>
+
+<h2>九、政策变更</h2>
+<p>如本政策发生重大变更，我们会在扩展更新说明或商店详情页中提示，并更新本页的生效日期。</p>
+
+<h2>十、联系方式</h2>
+<p>请通过 Microsoft Edge 加载项商店详情页中的“支持”链接联系开发者。</p>
+
+<div class="lang">English version follows.</div>
+
+<h1 style="margin-top:28px;font-size:23px;">Privacy Policy</h1>
+<p class="meta">Effective date: December 11, 2026 · Version 1.9.1</p>
+
+<h2>1. Overview</h2>
+<p>NNHRB Authenticator (the “Extension”) is an offline TOTP code generator for Microsoft Edge. This policy explains how the Extension handles your information.</p>
+<div class="notice">In short: the Extension does not collect, upload, or share any data. There is no account system, no cloud sync, no analytics, no advertising, and no network request of any kind. In the Microsoft Edge Add-ons data usage disclosure, the Extension declares that it does not collect personal data. Accounts and keys are stored and processed only on your device and are never transmitted to the developer or any third party.</div>
+
+<h2>2. Data processed by the Extension</h2>
+<table>
+  <tr><th>Data</th><th>Purpose</th><th>Location</th></tr>
+  <tr><td>Account labels, issuer names, TOTP secrets, algorithm, digits and period</td><td>Generate codes on your device</td><td>Local extension storage (<code>chrome.storage.local</code>), encrypted with AES-256-GCM</td></tr>
+  <tr><td>Unlock password (only derived material is stored, never the plaintext)</td><td>Wrap the vault key with a PBKDF2-SHA256 derived key when owner verification is enabled</td><td>Local extension storage</td></tr>
+  <tr><td>Language and theme preferences</td><td>Remember your settings</td><td>Local extension storage</td></tr>
+  <tr><td>Backup files you explicitly export</td><td>Account migration and recovery</td><td>A <code>.nnhrbkey</code> file at a location you choose, encrypted with Argon2id + AES-256-GCM</td></tr>
+</table>
+<p>All of this data is entered or generated by you and remains on your device. The developer cannot access, read, or recover it.</p>
+
+<h2>3. What we do not do</h2>
+<ul>
+  <li>We do not request access to any website (no <code>host_permissions</code>).</li>
+  <li>We do not read your clipboard. Pasting an otpauth link requires you to press Ctrl+V.</li>
+  <li>We do not make network requests. The extension CSP sets <code>connect-src 'none'</code> and contains no remote scripts.</li>
+  <li>We do not collect device identifiers, browsing history, location, usage statistics, or crash logs.</li>
+  <li>We do not sell, rent, or share data with third parties.</li>
+</ul>
+
+<h2>4. Permissions</h2>
+<table>
+  <tr><th>Permission</th><th>Purpose</th></tr>
+  <tr><td><code>storage</code></td><td>Store the encrypted vault and interface settings locally.</td></tr>
+  <tr><td><code>clipboardWrite</code></td><td>Write a code when you click Copy, and attempt to clear the clipboard 30 seconds later while the page remains open.</td></tr>
+</table>
+<p>The Extension does not request <code>clipboardRead</code>, <code>tabs</code>, <code>downloads</code>, camera, location, or any other permission.</p>
+
+<h2>5. Retention and deletion</h2>
+<ul>
+  <li>You can delete individual accounts at any time, or use “Remove all accounts”.</li>
+  <li>Uninstalling the Extension removes its local storage.</li>
+  <li>Backup files are under your control. The developer cannot restore a deleted backup.</li>
+  <li>If you forget the unlock password, the accounts cannot be decrypted and the developer cannot recover them.</li>
+</ul>
+
+<h2>6. Security measures</h2>
+<ul>
+  <li>Account data is encrypted with AES-256-GCM using a random 256-bit vault key.</li>
+  <li>When owner verification is enabled, the vault key is wrapped by a key derived from a 6–12 digit PIN using PBKDF2-SHA256 (210,000 iterations). Five failed attempts trigger a 30-second lockout.</li>
+  <li>Backups use Argon2id (64 MiB, 3 passes) and AES-256-GCM.</li>
+  <li>The app locks automatically after 20 seconds away, and closing the tab clears the in-memory key.</li>
+</ul>
+
+<h2>7. Third-party components</h2>
+<p>The following open-source components are bundled locally. They do not connect to the network or collect data:</p>
+<ul>
+  <li>jsQR 1.4.0 (Apache-2.0): decodes QR images you explicitly import.</li>
+  <li>hash-wasm 4.12.0 (MIT): performs Argon2id key derivation locally.</li>
+</ul>
+
+<h2>8. Children</h2>
+<p>The Extension is not directed to children and does not knowingly collect personal information from children.</p>
+
+<h2>9. Changes</h2>
+<p>If this policy changes materially, we will note it in the extension release notes or store listing and update the effective date above.</p>
+
+<h2>10. Contact</h2>
+<p>Please use the support link on the Microsoft Edge Add-ons listing page to contact the developer.</p>
+</article>
+
+<footer>© 2026 NR Next HR Bbs. All rights reserved. APP Development Powered by QuantumMoveStudio.</footer>
+</main>
+</body>
+</html>
